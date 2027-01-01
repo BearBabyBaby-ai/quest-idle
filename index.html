@@ -152,7 +152,7 @@ function effDur(h,q){return q.dur/eff(h,'spd')}
 function death(h,q){return q.danger/(q.danger+eff(h,'def'))}
 function rewardExp(h,q){return q.exp*eff(h,'int')}
 function rewardGold(h,q){return q.gold*eff(h,'wlt')}
-function fresh(){const t=now();G={v:2,gold:50,auto:{dispatch:true},heroes:[],quests:[],market:[],store:[],runs:[],next:{quest:t+2000,hero:t+rnd(45000,90000),item:t+8000}};
+function fresh(){const t=now();G={v:2,gold:50,questLimit:3,auto:{dispatch:true},heroes:[],quests:[],market:[],store:[],runs:[],next:{quest:t+2000,hero:t+rnd(45000,90000),item:t+8000}};
  G.heroes.push(newHero());G.quests.push(newQuest(),newQuest(),newQuest());G.market.push(newItem(),newItem());}
 function toast(m){const el=document.getElementById('toast');el.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>{el.innerHTML=''},2600)}
 function dispatch(h,q){const t=now();G.quests=G.quests.filter(x=>x.id!==q.id);h.status='out';
@@ -166,7 +166,7 @@ function tick(){const t=now();
  G.heroes.forEach(h=>{if(h.status==='done')claim(h)});
  if(G.auto.dispatch)G.heroes.forEach(h=>{if(h.status==='idle'){const q=autoPick(h);if(q)dispatch(h,q)}});
  G.quests=G.quests.filter(q=>q.exp_at>t);
- if(t>=G.next.quest){G.quests.push(newQuest());const idle=G.heroes.filter(h=>h.status==='idle').length;G.next.quest=t+(idle>G.quests.length?rnd(2000,4000):rnd(8000,16000))}
+ if(t>=G.next.quest){if(G.quests.length<G.questLimit)G.quests.push(newQuest());const idle=G.heroes.filter(h=>h.status==='idle').length;G.next.quest=t+(idle>G.quests.length&&G.quests.length<G.questLimit?rnd(2000,4000):rnd(8000,16000))}
  if(t>=G.next.hero){G.heroes.push(newHero());toast('新英雄加入團隊');G.next.hero=t+rnd(90000,180000)}
  if(t>=G.next.item){if(G.market.length<4)G.market.push(newItem());G.next.item=t+rnd(35000,50000)}
  render();if(openHero)renderHero()}
@@ -200,7 +200,8 @@ function questCard(){const qs=G.quests.slice().sort((a,b)=>a.lv-b.lv||a.dur-b.du
  else if(isPhone())body=qs.map(q=>{const d=DG[q.cat];return '<article class="qc" style="background:'+C[d[1]][0]+'"><div class="qh" style="background:'+C[d[1]][1]+'">'+esc(q.name)+badge(d[1],'危險 '+d[0])+'</div><div class="cells">'+cell('等級',q.lv)+cell('時間',dur(q.dur))+cell('經驗',fmt(q.exp))+cell('金幣',fmt(q.gold))+'</div><div class="qf"><button class="btn" data-act="go" data-id="'+q.id+'">派遣</button></div></article>'}).join('');
  else body='<table class="t"><thead><tr><th scope="col" style="width:26%">任務</th><th scope="col" style="width:9%">等級</th><th scope="col" style="width:13%">時間</th><th scope="col" style="width:11%">危險度</th><th scope="col" style="width:13%">經驗</th><th scope="col" style="width:13%">金幣</th><th scope="col" style="width:15%">派遣</th></tr></thead><tbody>'+
   qs.map(q=>{const d=DG[q.cat];return '<tr>'+keyCell(d[1],esc(q.name))+td(d[1],q.lv)+td(d[1],dur(q.dur))+td(d[1],d[0])+td(d[1],fmt(q.exp))+td(d[1],fmt(q.gold))+td(d[1],'<button class="btn" data-act="go" data-id="'+q.id+'">派遣</button>')+'</tr>'}).join('')+'</tbody></table>';
- return '<section class="card" style="flex:1.4 1 470px"><div class="hd"><h2>任務板</h2><span class="sub">任務 '+G.quests.length+'</span></div>'+body+'</section>'}
+ return '<section class="card" style="flex:1.4 1 470px"><div class="hd"><h2>任務板</h2><span class="sub">任務 '+G.quests.length+' / '+G.questLimit+'</span></div>'+body+'<div style="display:flex;justify-content:flex-end"><button class="btn line" data-act="questslot"'+(G.gold<slotCost()?' disabled':'')+'>＋1 任務位（'+fmt(slotCost())+' 金）</button></div></section>'}
+function slotCost(){return Math.round(100*Math.pow(2,G.questLimit-3))}
 function itemTable(list,withBuy){
  if(isPhone())return list.map(it=>{const k=SK[mainStat(it)][1];return '<article class="qc" style="background:'+C[k][0]+'"><div class="qh" style="background:'+C[k][1]+'">'+esc(it.name)+badge(k,'等級 '+it.lv)+'</div><div class="qf" style="padding-top:10px">'+fxHtml(it)+(withBuy?'<button class="btn" data-act="buy" data-id="'+it.id+'"'+(G.gold<it.cost?' disabled':'')+'>購買（'+fmt(it.cost)+' 金）</button>':'')+'</div></article>'}).join('');
  return '<table class="t"><thead><tr><th scope="col" style="width:24%">物品</th><th scope="col" style="width:10%">等級</th><th scope="col" style="width:'+(withBuy?'36':'66')+'%">效果</th>'+(withBuy?'<th scope="col" style="width:14%">價格</th><th scope="col" style="width:16%">購買</th>':'')+'</tr></thead><tbody>'+
@@ -246,6 +247,7 @@ function act(a,id,el){let h;
  else if(a==='unequip'){h=heroById(openHero);if(h){const it=h.items.find(x=>x.id===id);if(it){h.items=h.items.filter(x=>x.id!==id);G.store.push(it)}}renderHero()}
  else if(a==='bury'){h=heroById(openHero);if(h){G.store.push(...h.items);G.heroes=G.heroes.filter(x=>x.id!==h.id);G.runs=G.runs.filter(x=>x.hero!==h.id);closeModal();toast('已安葬')}}
  else if(a==='buy'){const it=G.market.find(x=>x.id===id);if(!it)return;if(G.gold<it.cost){toast('金幣不夠');return}G.gold-=it.cost;G.market=G.market.filter(x=>x.id!==id);G.store.push(it);toast(it.name+' 已放進倉庫')}
+ else if(a==='questslot'){const c=slotCost();if(G.gold>=c){G.gold-=c;G.questLimit++;toast('任務位增加到 '+G.questLimit)}else{toast('金幣不夠');return}}
  else if(a==='moreitem'){const mc=moreCost();if(G.gold>=mc){G.gold-=mc;G.market.push(newItem())}}
  else if(a==='settings'){openSettings();return}
  else if(a==='close'){closeModal();return}
@@ -265,10 +267,10 @@ function saveGame(){const name='勇者派遣所_存檔_'+stamp()+'.json';const d
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('已儲存進度')}
 function valid(s){return s&&typeof s==='object'&&s.v===2&&Array.isArray(s.heroes)&&Array.isArray(s.quests)&&Array.isArray(s.market)&&Array.isArray(s.store)&&Array.isArray(s.runs)&&typeof s.gold==='number'&&s.auto&&s.next}
 document.getElementById('loadfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();
- rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||o.game!=='勇者派遣所'||!valid(o.state))throw 0;G=o.state;closeModal();toast('已讀取進度');render()}catch(err){toast('這個檔案不是這一版勇者派遣所的存檔')}};rd.readAsText(f)});
+ rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||o.game!=='勇者派遣所'||!valid(o.state))throw 0;G=o.state;if(typeof G.questLimit!=='number')G.questLimit=3;closeModal();toast('已讀取進度');render()}catch(err){toast('這個檔案不是這一版勇者派遣所的存檔')}};rd.readAsText(f)});
 window.addEventListener('resize',()=>render());
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d||null},()=>{})}
-function start(d){if(d&&d.G&&valid(d.G)){G=d.G}else fresh();render();setInterval(tick,500);
+function start(d){if(d&&d.G&&valid(d.G)){G=d.G;if(typeof G.questLimit!=='number')G.questLimit=3}else fresh();render();setInterval(tick,500);
  const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({G:G}))}
 const HOT=window.claude&&window.claude.hot;if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
 }
