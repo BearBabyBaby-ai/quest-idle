@@ -4,261 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>勇者派遣所</title>
-<meta name="claude:search" content="勇者派遣所是一款放置型冒險網頁遊戲：派英雄出任務，領回經驗與金幣，升級加點、在市集買裝備。內建自動任務，英雄空閒時自動派遣、完成後自動領獎。淺色活潑的畫面，電腦端用表格，手機端用資訊卡片。">
+<meta name="claude:search" content="勇者派遣所是一款放置型冒險網頁遊戲：派英雄出任務，領回經驗與金幣，升級加點、在市集買裝備放進倉庫再替英雄裝上。內建自動派遣，獎勵自動領取。水彩淺色玻璃卡片畫面，總覽分團隊、出征中、任務板三欄。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html{color-scheme:light}
-body{margin:0;background:#FFF9EC;color:#3B2F2A;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+body{margin:0;min-height:100vh;color:#4a3a32;font:400 14px/1.55 'Huninn','Noto Sans TC','Microsoft JhengHei',sans-serif;
+background:radial-gradient(circle at 0 0,rgba(255,255,255,.95),transparent 38%),radial-gradient(circle at 100% 100%,rgba(255,236,222,.7),transparent 42%),radial-gradient(circle at 100% 0,rgba(214,240,236,.8),transparent 40%),linear-gradient(#dcf0fa,#e9f7f6,#dff0f9);background-attachment:fixed}
 h1,h2,h3,th,td,button,b,strong{font-weight:400}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;color:inherit}
 button:disabled{opacity:.45;cursor:default}
-header{background:#FFD66B;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo h1{margin:0;font-size:26px}
-.pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pill{background:#FFF6D6;border-radius:999px;padding:7px 14px;font-size:15px;white-space:nowrap}
-.gold{background:#FFFFFF;color:#7A4A00;font-size:16px}
-.setbtn{border:0;border-radius:999px;padding:7px 14px;background:#FFFFFF;color:#3B2F2A;display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
-main{max-width:1440px;margin:0 auto;padding:22px 28px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-.col{display:flex;flex-direction:column;gap:20px;min-width:0}
-.card{background:#FFFFFF;border-radius:18px;padding:18px;box-shadow:0 2px 0 #F2E2B8;display:flex;flex-direction:column;gap:12px}
+header{max-width:1440px;margin:0 auto;padding:16px 28px 6px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo h1{margin:0;font-size:26px;color:#e8734a}
+.pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.98);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.gold{background:#3a9fb0;border-color:#3a9fb0;color:#fff;font-size:15px}
+.setbtn{border:1.5px solid rgba(90,150,170,.35);background:rgba(255,255,255,.8);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;min-height:38px}
+nav.top{max-width:1440px;margin:0 auto;padding:6px 28px;display:flex;gap:8px}
+.tab{border:1.5px solid rgba(90,150,170,.35);background:rgba(255,255,255,.8);border-radius:999px;padding:8px 26px;min-height:44px;font-size:16px;white-space:nowrap}
+.tab.on{background:#2fae97;border-color:#2fae97;color:#fff}
+main{max-width:1440px;margin:0 auto;padding:10px 28px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.card{background:rgba(255,255,255,.74);border:1.5px solid rgba(255,255,255,.98);box-shadow:0 8px 22px rgba(70,140,170,.14);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.hd h2{margin:0;font-size:19px}
-.sub{font-size:13px;color:#6B5B53;white-space:nowrap}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:12px;font-size:14px}
-.t th,.t td{text-align:center;vertical-align:middle;padding:9px 6px;border-bottom:1px solid #FFFFFF}
-.t thead th{background:#FFE9A8;font-size:13px}
+.hd h2{margin:0;font-size:20px}
+.sub{font-size:13px;color:#7d6b5f;white-space:nowrap}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:16px;font-size:14px}
+.t th,.t td{text-align:center;vertical-align:middle;padding:8px 5px;border-bottom:1px solid rgba(255,255,255,.9)}
+.t thead th{background:rgba(90,150,170,.14);font-size:13px;color:#5e4a3e}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-.t tr.sel th,.t tr.sel td{box-shadow:inset 0 2px 0 #FFB627,inset 0 -2px 0 #FFB627}
-.t tbody tr{cursor:pointer}
-.btn{border:0;border-radius:10px;padding:7px 14px;background:#FF9F1C;color:#3B2F2A;white-space:nowrap;font-size:14px}
-.btn.soft{background:#FFE9A8}
+.t tr.click{cursor:pointer}
+.btn{border:0;border-radius:999px;padding:6px 16px;background:linear-gradient(#bfe9dc,#8fd8c4);color:#0f5f52;white-space:nowrap;font-size:14px;min-height:34px}
+.btn.line{background:rgba(255,255,255,.8);border:1.5px solid rgba(90,150,170,.35);color:#4a3a32}
 .chips{display:flex;gap:6px;flex-wrap:nowrap}
-.chip{border:0;border-radius:999px;padding:6px 9px;white-space:nowrap;font-size:13px}
-.chip.on{box-shadow:inset 0 0 0 2px currentColor}
-.empty{text-align:center;color:#6B5B53;font-size:14px;padding:14px;background:#FFF9EC;border-radius:12px}
-.stat{background:#FFF6D6;border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bar{flex:1;height:10px;background:#FFF1C7;border-radius:6px}
-.bar>div{height:10px;background:#FFB627;border-radius:6px}
-.sw{width:64px;height:34px;border:0;border-radius:999px;background:#D9D2C5;display:flex;align-items:center;justify-content:flex-start;padding:3px;flex:none}
-.sw.on{background:#2BAE66;justify-content:flex-end}
-.sw span{width:28px;height:28px;border-radius:999px;background:#FFFFFF;display:block}
-.autorow{display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;border-radius:14px;padding:10px 14px;font-size:16px}
-.autocard{background:#F2FBF5;box-shadow:0 2px 0 #C9EBD5}
-.tabs{display:none;gap:6px}
-.tab{flex:1;border:0;border-radius:12px;padding:10px 0;min-height:44px;background:#FFF1C7;color:#3B2F2A;font-size:15px;white-space:nowrap}
-.tab.on{background:#FF9F1C}
-.qc{border-radius:16px;overflow:clip}
-.qh{color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px}
-.badge{background:#FFFFFF;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip{border:0;border-radius:999px;padding:5px 9px;white-space:nowrap;font-size:13px;color:#fff}
+.chip.off{opacity:.55}
+.empty{text-align:center;color:#7d6b5f;font-size:14px;padding:14px;background:rgba(255,255,255,.6);border-radius:16px}
+.sw{width:58px;height:32px;border:0;border-radius:999px;background:#c9d3d8;display:flex;align-items:center;justify-content:flex-start;padding:3px;flex:none}
+.sw.on{background:#2fae97;justify-content:flex-end}
+.sw span{width:26px;height:26px;border-radius:999px;background:#fff;display:block}
+.autosw{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.qc{border-radius:18px;overflow:clip}
+.qh{color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.badge{background:rgba(255,255,255,.92);border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap;color:#4a3a32}
 .cells{padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:10px;background:#FFFFFF;font-size:16px;text-align:center}
-.cell span{font-size:12px;color:#6B5B53}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 3px;border-radius:12px;background:rgba(255,255,255,.85);font-size:15px;text-align:center}
+.cell span{font-size:12px;color:#7d6b5f}
 .qf{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
 .qf .btn{min-height:44px;font-size:15px}
-.note{font-size:14px;text-align:center}
-.modalbg{position:fixed;inset:0;background:rgba(255,246,214,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.modal{width:100%;max-width:520px;background:#FFFFFF;border-radius:20px;box-shadow:0 3px 0 #F2E2B8;overflow:clip}
-.mh{background:#FFD66B;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
-.mh h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px}
-.x{width:40px;height:40px;border:0;border-radius:999px;background:#FFFFFF;font-size:18px;color:#3B2F2A}
-.mb{padding:18px;display:flex;flex-direction:column;gap:12px}
-.srow{border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.srow .lab{color:#FFFFFF;border-radius:10px;padding:8px 12px;font-size:15px;white-space:nowrap}
+.note{font-size:13px;text-align:center}
+.bar{flex:1;height:10px;background:rgba(90,150,170,.18);border-radius:6px}
+.bar>div{height:10px;background:linear-gradient(90deg,#8fd8c4,#2fae97);border-radius:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{border-radius:14px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat .nm{color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.stat .v{font-size:16px;text-align:center;flex:1}
+.stat .v small{display:block;font-size:11px;color:#7d6b5f}
+.slot{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-size:14px}
+.fx{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.fx span{color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.pickl{display:flex;flex-direction:column;gap:6px;width:100%;max-height:220px;overflow:auto}
+.pick{border:1.5px solid rgba(90,150,170,.35);background:rgba(255,255,255,.9);border-radius:14px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:13px}
+.modalbg{position:fixed;inset:0;background:rgba(220,240,250,.78);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:rgba(255,255,255,.96);border:1.5px solid #fff;border-radius:26px;box-shadow:0 8px 22px rgba(70,140,170,.2)}
+.mh{padding:14px 18px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mh h2{margin:0;font-size:22px;color:#e8734a;display:flex;align-items:center;gap:8px}
+.x{width:40px;height:40px;border:1.5px solid rgba(90,150,170,.35);border-radius:999px;background:#fff;font-size:17px}
+.mb{padding:8px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.srow{border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.srow .lab{color:#fff;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .srow .desc{flex:1 1 150px;font-size:14px;line-height:1.6}
-.srow button{border:0;border-radius:12px;padding:10px 16px;min-height:44px;color:#FFFFFF;white-space:nowrap;font-size:15px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#FFFFFF;border-radius:14px;padding:12px 20px;box-shadow:0 3px 0 #F2E2B8;font-size:15px;z-index:30;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:10px 20px;box-shadow:0 8px 22px rgba(70,140,170,.2);font-size:15px;z-index:30;max-width:90vw;text-align:center}
+.col{display:flex;flex-direction:column;gap:18px}
 @media (max-width:899px){
- header{padding:14px 16px}
- .logo h1{font-size:20px}
- main{padding:14px 16px;gap:14px}
- .col{gap:14px;width:100%}
- .tabs{display:flex}
- .pill.speed{display:none}
+ header{padding:12px 14px 4px}.logo h1{font-size:21px}
+ nav.top{padding:6px 14px}.tab{flex:1;padding:8px 0}
+ main{padding:8px 14px 20px;gap:14px}
+ .pill.time{display:none}
+ .card{padding:14px;border-radius:22px;width:100%}
 }
 </style>
 </head>
 <body>
 <header>
-<div class="logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B2F2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg><h1>勇者派遣所</h1></div>
-<div class="pills"><span class="pill" id="clock"></span><span class="pill speed">速度 ×1</span><span class="pill gold" id="gold"></span><button class="setbtn" data-act="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B2F2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>設置</button></div>
+<div class="logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e8734a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg><h1>勇者派遣所</h1></div>
+<div class="pills"><span class="pill time" id="clock"></span><span class="pill gold" id="gold"></span><button class="setbtn" data-act="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3a32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>設置</button></div>
 </header>
+<nav class="top"><button class="tab" data-act="page" data-id="main">總覽</button><button class="tab" data-act="page" data-id="market">市集</button></nav>
 <main id="app"></main>
 <input type="file" id="loadfile" accept=".json,application/json" hidden>
 <div id="modal"></div>
 <div id="toast"></div>
 <script>
-(function(){
-'use strict';
-var ST={idle:['空閒','#1E7A45','#E3F6EA'],out:['出征中','#B85A08','#FDEFD9'],done:['已完成','#6A3FC0','#EFE7FB'],dead:['陣亡','#5B6470','#EEF0F2']};
-var DG={low:['低','#0E7A69','#DDF5F0'],mid:['中','#8A6200','#FFF4CC'],high:['高','#C0392B','#FDE4DF']};
-var SK={spd:['速度','#B85A08','#FDEFD9'],def:['防禦','#0E7A69','#DDF5F0'],wlt:['財富','#8A6200','#FFF4CC'],int:['智力','#6A3FC0','#EFE7FB']};
-var HN='艾拉 莫克 小葵 石頭 蘭迪 阿澄 諾亞 米洛 卡蘿 夏恩 伊凡 露比 布魯 葛雷 妮娜 托比 菲亞 洛奇 芭芭 奧斯 琪琪 馬克 凱蒂 雷恩 安柏 杜克 蜜拉 傑克 莉莉 歐文 可可 泰德 妮可 巴特 小滿 阿福 小桃 大熊 銀月 青嵐'.split(' ');
-var QV='清除 調查 護送 討伐 採集 夜探 搜索 守衛 奪回 驅逐 巡邏 救援'.split(' ');
-var QO={'清除':['麥田鼠群','地窖蜘蛛','河道淤泥怪'],'調查':['廢棄燈塔','沉船殘骸','山腰怪聲'],'護送':['商隊到北港','藥師過山','信差出城'],'討伐':['山谷巨蜥','沼澤巨蛙','荒原狼王'],'採集':['月光草','晶石礦','海崖鳥蛋'],'夜探':['古墓','迷霧森林','無人古堡'],'搜索':['失蹤的羊群','遺落的寶箱','地下水道'],'守衛':['村口吊橋','糧倉一夜','祭典會場'],'奪回':['被偷的聖杯','哨站','礦坑入口'],'驅逐':['盜賊營地','哥布林小隊','作亂的石像'],'巡邏':['東方邊境','海岸線','舊城牆'],'救援':['受困的礦工','迷路的旅人','被抓的商人']};
-var IN={spd:['皮革短靴','疾風披風','羽翼護腿','輕巧腰帶'],def:['鐵製圓盾','鎖子甲','厚皮頭盔','守護護符'],wlt:['幸運錢袋','招財鈴','商人戒指','金線手套'],int:['學者眼鏡','智慧卷軸','星象吊墜','古老書本']};
-var G, sel=null, filter='all', tab='quest', lastW=0;
-function rnd(a,b){return a+Math.random()*(b-a)}
-function ri(a,b){return Math.floor(rnd(a,b+1))}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function now(){return Date.now()}
-function uid(){return 'x'+Math.random().toString(36).slice(2,10)}
-function fmtNum(n){return Math.round(n).toLocaleString('en-US')}
-function pad(n){return (n<10?'0':'')+n}
-function hm(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
-function dur(s){s=Math.max(0,Math.ceil(s));return pad(Math.floor(s/60))+':'+pad(s%60)}
-function needExp(l){return Math.round(60*Math.pow(1.45,l-1))}
-function eff(h,k){var v=h.st[k];h.items.forEach(function(it){if(it.stat===k)v+=it.bonus});return v}
-function alive(){return G.heroes.filter(function(h){return h.status!=='dead'})}
-function avgLv(){if(!G)return 1;var a=alive();if(!a.length)return 1;return Math.max(1,Math.round(a.reduce(function(s,h){return s+h.lv},0)/a.length))}
-function usedNames(){if(!G)return [];return G.heroes.map(function(h){return h.name})}
-function newHero(lv){var free=HN.filter(function(n){return usedNames().indexOf(n)<0});var n=free.length?pick(free):pick(HN)+ri(2,9);
- var h={id:uid(),name:n,lv:lv||1,exp:0,sp:0,st:{spd:ri(3,7),def:ri(3,7),wlt:ri(3,7),int:ri(3,7)},items:[],status:'idle'};
- for(var i=1;i<h.lv;i++){h.st[pick(['spd','def','wlt','int'])]+=2}
- return h}
-function newQuest(){var A=G?alive():[];var L=A.length?pick(A).lv:1;var lv=Math.max(1,L+ri(-3,2));var v=pick(QV);var name=v+pick(QO[v]);
- var dv=Math.max(0,Math.round(lv*1.2+rnd(-3,4)));var r=dv/Math.max(1,lv);var cat=r<1.0?'low':(r<1.5?'mid':'high');
- var risk=Math.max(0.6,1+(r-1.2)*0.4);var exp=Math.round(18*Math.pow(lv,1.3)*risk*rnd(.85,1.15));var gold=Math.round(14*Math.pow(lv,1.3)*risk*rnd(.85,1.15));
- var d=Math.round((30+lv*22)*rnd(.7,1.3));
- return {id:uid(),name:name,lv:lv,dv:dv,cat:cat,exp:Math.max(5,exp),gold:Math.max(5,gold),dur:d,exp_at:now()+rnd(180000,360000)}}
-function newItem(){var L=avgLv();var lv=Math.max(1,L+ri(-1,1));var stat=pick(['spd','def','wlt','int']);var bonus=1+Math.floor(lv/2)+ri(0,1);
- return {id:uid(),name:pick(IN[stat]),lv:lv,stat:stat,bonus:bonus,price:Math.round(50*lv+bonus*35)}}
-function fresh(){var t=now();G={v:1,gold:150,heroLimit:3,questLimit:3,itemLimit:5,auto:{dispatch:true,claim:true},heroes:[newHero(1)],quests:[],items:[],runs:[],
- next:{quest:t+3000,hero:t+rnd(45000,75000),item:t+8000}};
- G.quests.push(newQuest(),newQuest());G.items.push(newItem(),newItem());sel=G.heroes[0].id;}
-function heroSlotCost(){return Math.round(300*Math.pow(1.8,G.heroLimit-3))}
-function questSlotCost(){return Math.round(200*Math.pow(1.8,G.questLimit-3))}
-function moreItemCost(){return 60*avgLv()+40}
-function heroById(id){for(var i=0;i<G.heroes.length;i++)if(G.heroes[i].id===id)return G.heroes[i];return null}
-function toast(m){var el=document.getElementById('toast');el.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(function(){el.innerHTML=''},2600)}
-function dispatch(h,q){var t=now();var d=Math.round(q.dur/(1+eff(h,'spd')*0.04));
- G.quests=G.quests.filter(function(x){return x.id!==q.id});h.status='out';
- G.runs.push({id:uid(),hero:h.id,q:q,start:t,end:t+d*1000,resolved:false,died:false})}
-function resolveRuns(){var t=now();G.runs.forEach(function(r){if(r.resolved||t<r.end)return;r.resolved=true;var h=heroById(r.hero);if(!h)return;
- var p=Math.min(0.85,Math.max(0,(r.q.dv-eff(h,'def'))*0.06));if(Math.random()<p){r.died=true;h.status='dead';}else{h.status='done';}})}
-function claim(h){var r=null;G.runs.forEach(function(x){if(x.hero===h.id&&x.resolved&&!x.died)r=x});if(!r)return;
- var gold=Math.round(r.q.gold*(1+eff(h,'wlt')*0.05));var exp=Math.round(r.q.exp*(1+eff(h,'int')*0.05));
- G.gold+=gold;h.exp+=exp;while(h.exp>=needExp(h.lv)){h.exp-=needExp(h.lv);h.lv++;h.sp+=2}
- h.status='idle';G.runs=G.runs.filter(function(x){return x!==r});return {gold:gold,exp:exp}}
-function autoPick(h){var best=null,bs=-1,def=eff(h,'def');G.quests.forEach(function(q){if(q.lv<=h.lv+1&&q.dv<def){var s=q.exp+q.gold;if(s>bs){bs=s;best=q}}});return best}
-function tick(){var t=now();resolveRuns();
- if(G.auto.claim)G.heroes.forEach(function(h){if(h.status==='done')claim(h)});
- if(G.auto.dispatch)G.heroes.forEach(function(h){if(h.status==='idle'){var q=autoPick(h);if(q)dispatch(h,q)}});
- G.quests=G.quests.filter(function(q){return !q.exp_at||q.exp_at>t});
- if(t>=G.next.quest){if(G.quests.length<G.questLimit)G.quests.push(newQuest());G.next.quest=t+rnd(15000,30000)}
- if(t>=G.next.hero){if(G.heroes.length<G.heroLimit){G.heroes.push(newHero(Math.max(1,avgLv()-1)));toast('新英雄加入英雄營')}G.next.hero=t+rnd(60000,90000)}
- if(t>=G.next.item){if(G.items.length<3)G.items.push(newItem());G.next.item=t+rnd(35000,50000)}
- render()}
-/* ---------- render ---------- */
-function isPhone(){return window.innerWidth<900}
-function heroCounts(){var c={all:G.heroes.length,idle:0,out:0,done:0,dead:0};G.heroes.forEach(function(h){c[h.status]++});return c}
-function chipsHtml(){var c=heroCounts();var a=[['all','全部','#FFE9A8','#3B2F2A'],['idle','空閒','#E3F6EA','#1E7A45'],['out','出征中','#FDEFD9','#9A4E06'],['done','已完成','#EFE7FB','#6A3FC0'],['dead','陣亡','#EEF0F2','#4F5763']];
- return '<div class="chips">'+a.map(function(x){return '<button class="chip'+(filter===x[0]?' on':'')+'" data-act="filter" data-id="'+x[0]+'" style="background:'+x[2]+';color:'+x[3]+'">'+x[1]+' '+c[x[0]]+'</button>'}).join('')+'</div>'}
-function shownHeroes(){return G.heroes.filter(function(h){return filter==='all'||h.status===filter})}
-function runOf(h){for(var i=0;i<G.runs.length;i++)if(G.runs[i].hero===h.id)return G.runs[i];return null}
-function heroTable(){var hs=shownHeroes();if(!hs.length)return '<div class="empty">沒有符合的英雄</div>';
- return '<table class="t"><thead><tr><th scope="col" style="width:22%">英雄</th><th scope="col" style="width:13%">等級</th><th scope="col" style="width:17%">狀態</th><th scope="col" style="width:12%">速度</th><th scope="col" style="width:12%">防禦</th><th scope="col" style="width:12%">財富</th><th scope="col" style="width:12%">智力</th></tr></thead><tbody>'+
- hs.map(function(h){var s=ST[h.status];var tn='style="background:'+s[2]+'"';return '<tr data-act="sel" data-id="'+h.id+'"'+(h.id===sel?' class="sel"':'')+'><th scope="row" style="background:'+s[1]+';color:#FFFFFF">'+esc(h.name)+'</th><td '+tn+'>'+h.lv+'</td><td '+tn+'>'+s[0]+'</td><td '+tn+'>'+eff(h,'spd')+'</td><td '+tn+'>'+eff(h,'def')+'</td><td '+tn+'>'+eff(h,'wlt')+'</td><td '+tn+'>'+eff(h,'int')+'</td></tr>'}).join('')+'</tbody></table>'}
-function heroDetail(h,bg){if(!h)return '';var s=ST[h.status];var need=needExp(h.lv);var pct=Math.min(100,Math.round(h.exp/need*100));
- var st=['spd','def','wlt','int'].map(function(k){return '<div class="stat" style="background:'+bg+'">'+SK[k][0]+' '+eff(h,k)+'<button class="btn" style="padding:4px 12px;min-height:36px" data-act="sp" data-id="'+h.id+'" data-k="'+k+'" aria-label="'+SK[k][0]+'加一點"'+(h.sp>0&&h.status!=='dead'?'':' disabled')+'>＋</button></div>'}).join('');
- var it=[0,1].map(function(i){var x=h.items[i];return x?'<div style="background:'+SK[x.stat][2]+';border-radius:12px;padding:10px;text-align:center;font-size:14px">'+esc(x.name)+'｜'+SK[x.stat][0]+' ＋'+x.bonus+'</div>':'<div style="border:2px dashed #E8D9AE;border-radius:12px;padding:8px;color:#6B5B53;text-align:center;font-size:14px">空格</div>'}).join('');
- var act='';if(h.status==='done'&&!G.auto.claim)act='<button class="btn" data-act="claim" data-id="'+h.id+'">領取獎勵</button>';if(h.status==='dead')act='<button class="btn soft" data-act="bury" data-id="'+h.id+'">安葬</button>';
- return '<div class="hd"><h2>'+esc(h.name)+'</h2><span class="sub" style="background:'+s[2]+';color:'+s[1]+';border-radius:999px;padding:4px 12px">'+s[0]+'</span></div>'+
- '<div style="display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap">等級 '+h.lv+'<div class="bar"><div style="width:'+pct+'%"></div></div>經驗 '+fmtNum(h.exp)+' / '+fmtNum(need)+'</div>'+
- '<div style="font-size:14px">技能點 '+h.sp+'</div><div class="g2">'+st+'</div><div style="font-size:14px">物品 '+h.items.length+' / 2</div><div class="g2">'+it+'</div>'+(act?'<div style="display:flex;justify-content:flex-end">'+act+'</div>':'')}
-function questTable(){if(!G.quests.length)return '<div class="empty">等待新任務出現</div>';
- return '<table class="t"><thead><tr><th scope="col" style="width:24%">任務</th><th scope="col" style="width:9%">等級</th><th scope="col" style="width:11%">時間</th><th scope="col" style="width:11%">危險度</th><th scope="col" style="width:11%">經驗</th><th scope="col" style="width:10%">金幣</th><th scope="col" style="width:14%">派遣</th></tr></thead><tbody>'+
- G.quests.slice().sort(function(a,b){return a.lv-b.lv}).map(function(q){var d=DG[q.cat];var tn='style="background:'+d[2]+'"';return '<tr><th scope="row" style="background:'+d[1]+';color:#FFFFFF">'+esc(q.name)+'</th><td '+tn+'>'+q.lv+'</td><td '+tn+'>'+dur(q.dur)+'</td><td '+tn+'>'+d[0]+'</td><td '+tn+'>'+q.exp+'</td><td '+tn+'>'+q.gold+'</td><td '+tn+'><button class="btn" data-act="go" data-id="'+q.id+'">派遣</button></td></tr>'}).join('')+'</tbody></table>'}
-function outRows(){return G.runs.slice().sort(function(a,b){return a.end-b.end}).map(function(r){var h=heroById(r.hero);if(!h)return null;var t=now();var stat=r.resolved?(r.died?'dead':'done'):'out';
- return {h:h,r:r,st:stat,left:r.resolved?'已歸來':dur((r.end-t)/1000)}}).filter(Boolean)}
-function outTable(){var rs=outRows();if(!rs.length)return '<div class="empty">目前沒有英雄出征</div>';
- return '<table class="t"><thead><tr><th scope="col" style="width:16%">英雄</th><th scope="col" style="width:26%">任務</th><th scope="col" style="width:14%">出發</th><th scope="col" style="width:14%">歸來</th><th scope="col" style="width:14%">剩餘</th><th scope="col" style="width:16%">狀態</th></tr></thead><tbody>'+
- rs.map(function(x){var s=ST[x.st];var tn='style="background:'+s[2]+'"';return '<tr data-act="sel" data-id="'+x.h.id+'"><th scope="row" style="background:'+s[1]+';color:#FFFFFF">'+esc(x.h.name)+'</th><td '+tn+'>'+esc(x.r.q.name)+'</td><td '+tn+'>'+hm(x.r.start)+'</td><td '+tn+'>'+hm(x.r.end)+'</td><td '+tn+'>'+x.left+'</td><td '+tn+'>'+s[0]+'</td></tr>'}).join('')+'</tbody></table>'}
-function marketTable(){if(!G.items.length)return '<div class="empty">等待新物品上架</div>';
- return '<table class="t"><thead><tr><th scope="col" style="width:26%">物品</th><th scope="col" style="width:12%">等級</th><th scope="col" style="width:26%">效果</th><th scope="col" style="width:16%">價格</th><th scope="col" style="width:20%">購買</th></tr></thead><tbody>'+
- G.items.map(function(it){var k=SK[it.stat];var tn='style="background:'+k[2]+'"';return '<tr><th scope="row" style="background:'+k[1]+';color:#FFFFFF">'+esc(it.name)+'</th><td '+tn+'>'+it.lv+'</td><td '+tn+'>'+k[0]+' ＋'+it.bonus+'</td><td '+tn+'>'+it.price+'</td><td '+tn+'><button class="btn" data-act="buy" data-id="'+it.id+'">購買</button></td></tr>'}).join('')+'</tbody></table>'}
-function autoCard(){var on=G.auto.dispatch||G.auto.claim;return '<section class="card autocard"><div class="hd"><h2>自動任務</h2><span class="sub" style="background:'+(on?'#1E7A45':'#5B6470')+';color:#FFFFFF;border-radius:999px;padding:4px 12px">'+(on?'運作中':'已關閉')+'</span></div>'+
- '<div class="autorow">自動派遣<button class="sw'+(G.auto.dispatch?' on':'')+'" data-act="auto" data-id="dispatch" aria-pressed="'+G.auto.dispatch+'" aria-label="自動派遣"><span></span></button></div>'+
- '<div class="autorow">自動領取獎勵<button class="sw'+(G.auto.claim?' on':'')+'" data-act="auto" data-id="claim" aria-pressed="'+G.auto.claim+'" aria-label="自動領取獎勵"><span></span></button></div>'+
- (isPhone()?'':'<p style="margin:0;font-size:14px;line-height:1.7">英雄空閒時，自動挑選等級相符、危險度低於英雄防禦、報酬最高的任務派出；任務完成後自動領回經驗與金幣，英雄回到空閒再接下一個。</p>')+'</section>'}
-function slotBtn(act,label,cost){return '<div style="display:flex;justify-content:flex-end"><button class="btn soft" data-act="'+act+'"'+(G.gold<cost?' disabled':'')+'>'+label+'（'+fmtNum(cost)+' 金）</button></div>'}
-function renderDesktop(){var h=heroById(sel);
- return '<section class="card" style="flex:1 1 380px;min-width:0"><div class="hd"><h2>英雄營</h2><span class="sub">英雄 '+G.heroes.length+' / '+G.heroLimit+'</span></div>'+chipsHtml()+heroTable()+slotBtn('heroslot','＋1 英雄位',heroSlotCost())+
- (h?'<div style="border-top:2px dashed #F2E2B8;padding-top:14px;display:flex;flex-direction:column;gap:10px">'+heroDetail(h,'#FFF6D6')+'</div>':'')+'</section>'+
- '<div class="col" style="flex:1.6 1 520px"><section class="card"><div class="hd"><h2>任務板</h2><span class="sub">任務 '+G.quests.length+' / '+G.questLimit+'</span></div>'+questTable()+slotBtn('questslot','＋1 任務位',questSlotCost())+'</section>'+
- '<section class="card"><div class="hd"><h2>出征中</h2><span class="sub">依歸來時間排序</span></div>'+outTable()+'</section></div>'+
- '<div class="col" style="flex:1 1 340px">'+autoCard()+'<section class="card"><div class="hd"><h2>市集</h2><span class="sub">物品 '+G.items.length+' / '+G.itemLimit+'</span></div>'+marketTable()+slotBtn('moreitem','更多物品',moreItemCost())+'</section></div>'}
-function qcard(key,badge,title,cells,foot){return '<article class="qc" style="background:'+key[2]+'"><div class="qh" style="background:'+key[1]+'">'+title+'<span class="badge" style="color:'+key[1]+'">'+badge+'</span></div>'+(cells?'<div class="cells">'+cells+'</div>':'')+(foot?'<div class="qf">'+foot+'</div>':'')+'</article>'}
-function c(l,v){return '<div class="cell"><span>'+l+'</span>'+v+'</div>'}
-function renderPhone(){var out=autoCard()+'<nav class="tabs">'+[['quest','任務板'],['out','出征中'],['hero','英雄營'],['market','市集']].map(function(x){return '<button class="tab'+(tab===x[0]?' on':'')+'" data-act="tab" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</nav>';
- var b='';
- if(tab==='quest'){b='<div class="hd"><h2 style="margin:0;font-size:18px">任務板</h2><span class="sub">任務 '+G.quests.length+' / '+G.questLimit+'</span></div>';
-  b+=G.quests.length?G.quests.slice().sort(function(a,b){return a.lv-b.lv}).map(function(q){var d=DG[q.cat];return qcard(d,'危險 '+d[0],esc(q.name),c('等級',q.lv)+c('時間',dur(q.dur))+c('經驗',q.exp)+c('金幣',q.gold),'<button class="btn" data-act="go" data-id="'+q.id+'">派遣</button>')}).join(''):'<div class="empty">等待新任務出現</div>';
-  b+=slotBtn('questslot','＋1 任務位',questSlotCost())}
- if(tab==='out'){b='<div class="hd"><h2 style="margin:0;font-size:18px">出征中</h2><span class="sub">依歸來時間排序</span></div>';var rs=outRows();
-  b+=rs.length?rs.map(function(x){var s=ST[x.st];return qcard(s,s[0],esc(x.h.name)+'　'+esc(x.r.q.name),c('出發',hm(x.r.start))+c('歸來',hm(x.r.end))+c('剩餘',x.left)+c('等級',x.r.q.lv),'')}).join(''):'<div class="empty">目前沒有英雄出征</div>'}
- if(tab==='hero'){b='<div class="hd"><h2 style="margin:0;font-size:18px">英雄營</h2><span class="sub">英雄 '+G.heroes.length+' / '+G.heroLimit+'</span></div>'+chipsHtml();var hs=shownHeroes();
-  b+=hs.length?hs.map(function(h){var s=ST[h.status];var r=runOf(h);var note=r?'<div class="note">'+esc(r.q.name)+'｜歸來 '+hm(r.end)+'</div>':'';
-   if(h.id===sel)return '<article class="qc" style="background:'+s[2]+'" data-act="sel" data-id="'+h.id+'"><div class="qh" style="background:'+s[1]+'">'+esc(h.name)+'　等級 '+h.lv+'<span class="badge" style="color:'+s[1]+'">'+s[0]+'</span></div><div class="qf" style="padding-top:10px">'+note+heroDetail(h,'#FFFFFF').replace(/^<div class="hd">.*?<\/div>/,'')+'</div></article>';
-   return '<article class="qc" style="background:'+s[2]+';cursor:pointer" data-act="sel" data-id="'+h.id+'">'+'<div class="qh" style="background:'+s[1]+'">'+esc(h.name)+'　等級 '+h.lv+'<span class="badge" style="color:'+s[1]+'">'+s[0]+'</span></div><div class="cells">'+c('速度',eff(h,'spd'))+c('防禦',eff(h,'def'))+c('財富',eff(h,'wlt'))+c('智力',eff(h,'int'))+'</div>'+(note?'<div class="qf">'+note+'</div>':'')+'</article>'}).join(''):'<div class="empty">沒有符合的英雄</div>';
-  b+=slotBtn('heroslot','＋1 英雄位',heroSlotCost())}
- if(tab==='market'){b='<div class="hd"><h2 style="margin:0;font-size:18px">市集</h2><span class="sub">物品 '+G.items.length+' / '+G.itemLimit+'</span></div>';
-  b+=G.items.length?G.items.map(function(it){var k=SK[it.stat];return qcard(k,k[0]+' ＋'+it.bonus,esc(it.name),c('等級',it.lv)+c('效果',k[0]+' ＋'+it.bonus)+c('價格',it.price)+c('給',esc((heroById(sel)||{name:'－'}).name)),'<button class="btn" data-act="buy" data-id="'+it.id+'">購買</button>')}).join(''):'<div class="empty">等待新物品上架</div>';
-  b+=slotBtn('moreitem','更多物品',moreItemCost())}
- return '<div class="col">'+out+b+'</div>'}
-function render(){document.getElementById('clock').textContent=(function(){var d=new Date();return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())})();
- document.getElementById('gold').textContent='金幣 '+fmtNum(G.gold);
- if(sel&&!heroById(sel))sel=G.heroes.length?G.heroes[0].id:null;
- var app=document.getElementById('app');var html=isPhone()?renderPhone():renderDesktop();if(app._h!==html){app.innerHTML=html;app._h=html}}
-/* ---------- actions ---------- */
-function act(a,id,el){var h;
- if(a==='sel'){sel=id}
+{
+/* Surge 分類色：[底 p, 字 t, 淺底 l, 線 s] */
+const C={g:['#cdeee2','#0f6f5f','#e6f7f0','#3fb1a5'],o:['#fbe3c2','#b45a12','#fdf1e0','#f08a5b'],p:['#ece4ff','#5f3dc4','#f5f1ff','#9b85d6'],c:['#dcf5f7','#0b7285','#edfafb','#5aa7dc'],b:['#f6ead9','#854d0e','#fbf4ec','#c58b55'],l:['#eef3c8','#6d7f24','#f6f9e3','#93b04a'],r:['#fde0e0','#b02a2a','#feefef','#ec6b62'],k:['#e9ecef','#495057','#f4f5f7','#97a2ab'],y:['#fcefcb','#8f5f10','#fdf7e5','#e5a93a']};
+const ST={idle:['空閒','g'],out:['出征中','o'],done:['已完成','p'],dead:['陣亡','k']};
+const DG={low:['低','c'],mid:['中','y'],high:['高','r']};
+const SK={spd:['速度','o'],def:['防禦','g'],wlt:['財富','y'],int:['智力','p']};
+const KEYS=['spd','def','wlt','int'];
+const GROW={spd:v=>v*2,def:v=>v*1.5,wlt:v=>v*2,int:v=>v*2+1};
+const FXB={spd:2,def:1.5,wlt:2,int:2};
+const HN='艾拉 莫克 小葵 石頭 蘭迪 阿澄 諾亞 米洛 卡蘿 夏恩 伊凡 露比 布魯 葛雷 妮娜 托比 菲亞 洛奇 芭芭 奧斯 琪琪 馬克 凱蒂 雷恩 安柏 杜克 蜜拉 傑克 莉莉 歐文 可可 泰德 妮可 巴特 小滿 阿福 小桃 大熊 銀月 青嵐 阿哲 小楓 米雅 賽門 艾琳 小光 海倫 阿塔 蘇菲 羅文'.split(' ');
+const QV='清除 調查 護送 討伐 採集 夜探 搜索 守衛 奪回 驅逐 巡邏 救援'.split(' ');
+const QO={'清除':['麥田鼠群','地窖蜘蛛','河道淤泥怪'],'調查':['廢棄燈塔','沉船殘骸','山腰怪聲'],'護送':['商隊到北港','藥師過山','信差出城'],'討伐':['山谷巨蜥','沼澤巨蛙','荒原狼王'],'採集':['月光草','晶石礦','海崖鳥蛋'],'夜探':['古墓','迷霧森林','無人古堡'],'搜索':['失蹤的羊群','遺落的寶箱','地下水道'],'守衛':['村口吊橋','糧倉一夜','祭典會場'],'奪回':['被偷的聖杯','哨站','礦坑入口'],'驅逐':['盜賊營地','哥布林小隊','作亂的石像'],'巡邏':['東方邊境','海岸線','舊城牆'],'救援':['受困的礦工','迷路的旅人','被抓的商人']};
+const IA='皮革 鐵製 疾風 守護 幸運 學者 星象 古老 金線 銀月 晨光 海潮'.split(' ');
+const IB='短靴 圓盾 披風 護符 錢袋 眼鏡 吊墜 卷軸 手套 戒指 頭盔 腰帶'.split(' ');
+let G=null,page='main',filter='all',dl=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gauss=(m,s)=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now();
+const uid=()=>'x'+Math.random().toString(36).slice(2,10);
+const pad=n=>(n<10?'0':'')+n;
+function fmt(n){n=+n;if(!isFinite(n))return '∞';if(n<10)return (Math.round(n*10)/10).toFixed(1);if(n<1e4)return Math.round(n).toLocaleString('en-US');if(n<1e8)return (n/1e4).toFixed(n<1e5?2:1)+'萬';if(n<1e12)return (n/1e8).toFixed(n<1e9?2:1)+'億';return (n/1e12).toFixed(2)+'兆'}
+function fmtX(n){return '×'+(n<10?n.toFixed(2):fmt(n))}
+function hm(t){const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function dur(s){s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+pad(m)+':'+pad(x):pad(m)+':'+pad(x)}
+function pct(p){return (p*100<1&&p>0)?'<1%':Math.round(p*100)+'%'}
+function rndSplit(total,n){const w=[];for(let i=0;i<n;i++)w.push(Math.random()+0.2);const s=w.reduce((a,b)=>a+b,0);return w.map(x=>x/s*total)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---------- 規則 ---------- */
+const needExp=l=>10*Math.pow(2,l);
+function itemMul(h,k){return h.items.reduce((a,it)=>a*(it.fx[k]||1),1)}
+function eff(h,k){return h.sk[k]*itemMul(h,k)}
+function alive(){return G?G.heroes.filter(h=>h.status!=='dead'):[]}
+function avgLv(){const a=alive();return a.length?Math.round(a.reduce((s,h)=>s+h.lv,0)/a.length):0}
+function heroById(id){return G.heroes.find(h=>h.id===id)||null}
+function newHero(){const used=G?G.heroes.map(h=>h.name):[];const free=HN.filter(n=>used.indexOf(n)<0);const n=free.length?pick(free):pick(HN)+ri(2,99);
+ return {id:uid(),name:n,lv:0,exp:0,sp:0,sk:{spd:1,def:1,wlt:1,int:1},items:[],status:'idle'}}
+function newQuest(){const a=alive();const base=a.length?pick(a).lv:0;const lv=Math.max(0,base+ri(-1,1));const r=0.3+0.7*Math.pow(lv,0.3);
+ const power=gauss(0,0.4*r),dg=gauss(0,2*r),qual=gauss(0,0.3*r),gr=gauss(0,0.3*r);const z=dg/(2*r);
+ const v=pick(QV);
+ return {id:uid(),name:v+pick(QO[v]),lv:lv,cat:z<-0.43?'low':(z>0.43?'high':'mid'),
+  dur:Math.max(5,Math.round(10*Math.pow(2,lv+power-dg))),danger:0.1*Math.pow(1.5,lv+power+dg),
+  exp:Math.max(1,Math.round(5*Math.pow(2.2,lv+power+qual-gr))),gold:Math.max(1,Math.round(10*Math.pow(2.2,lv+power+qual+gr))),
+  exp_at:now()+rnd(180000,360000)}}
+function newItem(){const lv=Math.max(1,avgLv()+ri(-1,1));const r=0.3+0.7*Math.pow(lv,0.3);const cool=gauss(0,0.3*r),qual=gauss(0,0.3*r);
+ const n=Math.min(4,Math.max(1,Math.round(gauss(2,0.3))));const split=rndSplit(Math.max(0.2,lv+cool+qual),n);const ks=shuffle(KEYS).slice(0,n);const fx={};
+ ks.forEach((k,i)=>{fx[k]=Math.pow(FXB[k],split[i]*0.4)});
+ return {id:uid(),name:pick(IA)+pick(IB),lv:lv,fx:fx,cost:Math.max(10,Math.round(50*Math.pow(2,lv+cool)))}}
+function mainStat(it){let b=null,v=0;KEYS.forEach(k=>{if((it.fx[k]||0)>v){v=it.fx[k];b=k}});return b||'spd'}
+function effDur(h,q){return q.dur/eff(h,'spd')}
+function death(h,q){return q.danger/(q.danger+eff(h,'def'))}
+function rewardExp(h,q){return q.exp*eff(h,'int')}
+function rewardGold(h,q){return q.gold*eff(h,'wlt')}
+function fresh(){const t=now();G={v:2,gold:50,auto:{dispatch:true},heroes:[],quests:[],market:[],store:[],runs:[],next:{quest:t+2000,hero:t+rnd(45000,90000),item:t+8000}};
+ G.heroes.push(newHero());G.quests.push(newQuest(),newQuest(),newQuest());G.market.push(newItem(),newItem());}
+function toast(m){const el=document.getElementById('toast');el.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>{el.innerHTML=''},2600)}
+function dispatch(h,q){const t=now();G.quests=G.quests.filter(x=>x.id!==q.id);h.status='out';
+ G.runs.push({id:uid(),hero:h.id,q:q,start:t,end:t+effDur(h,q)*1000,dc:death(h,q),resolved:false,died:false})}
+function claim(h){const r=G.runs.find(x=>x.hero===h.id&&x.resolved&&!x.died);if(!r)return;
+ const gold=rewardGold(h,r.q),exp=rewardExp(h,r.q);G.gold+=gold;h.exp+=exp;while(h.exp>=needExp(h.lv)){h.exp-=needExp(h.lv);h.lv++;h.sp++}
+ h.status='idle';G.runs=G.runs.filter(x=>x!==r)}
+function autoPick(h){let best=null,bs=-1;G.quests.forEach(q=>{if(q.lv<=h.lv+1&&death(h,q)<0.15){const s=rewardExp(h,q)+rewardGold(h,q);if(s>bs){bs=s;best=q}}});return best}
+function tick(){const t=now();
+ G.runs.forEach(r=>{if(r.resolved||t<r.end)return;r.resolved=true;const h=heroById(r.hero);if(!h)return;if(Math.random()<r.dc){r.died=true;h.status='dead'}else h.status='done'});
+ G.heroes.forEach(h=>{if(h.status==='done')claim(h)});
+ if(G.auto.dispatch)G.heroes.forEach(h=>{if(h.status==='idle'){const q=autoPick(h);if(q)dispatch(h,q)}});
+ G.quests=G.quests.filter(q=>q.exp_at>t);
+ if(t>=G.next.quest){G.quests.push(newQuest());const idle=G.heroes.filter(h=>h.status==='idle').length;G.next.quest=t+(idle>G.quests.length?rnd(2000,4000):rnd(8000,16000))}
+ if(t>=G.next.hero){G.heroes.push(newHero());toast('新英雄加入團隊');G.next.hero=t+rnd(90000,180000)}
+ if(t>=G.next.item){if(G.market.length<4)G.market.push(newItem());G.next.item=t+rnd(35000,50000)}
+ render();if(openHero)renderHero()}
+/* ---------- 畫面 ---------- */
+const isPhone=()=>window.innerWidth<900;
+function badge(cat,text){return '<span class="badge" style="background:'+C[cat][0]+';color:'+C[cat][1]+'">'+text+'</span>'}
+function keyCell(cat,text){return '<th scope="row" style="background:'+C[cat][1]+';color:#fff">'+text+'</th>'}
+function td(cat,text){return '<td style="background:'+C[cat][0]+'">'+text+'</td>'}
+function fxHtml(it){return '<div class="fx">'+KEYS.filter(k=>it.fx[k]).map(k=>'<span style="background:'+C[SK[k][1]][1]+'">'+SK[k][0]+' '+fmtX(it.fx[k])+'</span>').join('')+'</div>'}
+function counts(){const c={all:G.heroes.length,idle:0,out:0,done:0,dead:0};G.heroes.forEach(h=>c[h.status]++);return c}
+function chipsHtml(){const c=counts();const a=[['all','全部','b'],['idle','空閒','g'],['out','出征中','o'],['done','已完成','p'],['dead','陣亡','k']];
+ return '<div class="chips">'+a.map(x=>'<button class="chip'+(filter===x[0]?'':' off')+'" data-act="filter" data-id="'+x[0]+'" style="background:'+C[x[2]][1]+'">'+x[1]+' '+c[x[0]]+'</button>').join('')+'</div>'}
+function runOf(h){return G.runs.find(r=>r.hero===h.id)||null}
+function shown(){return G.heroes.filter(h=>filter==='all'||h.status===filter)}
+function teamCard(){const hs=shown();let body;
+ if(!hs.length)body='<div class="empty">沒有符合的英雄</div>';
+ else if(isPhone())body=hs.map(h=>{const s=ST[h.status],r=runOf(h);return '<article class="qc click" data-act="hero" data-id="'+h.id+'" style="background:'+C[s[1]][0]+';cursor:pointer"><div class="qh" style="background:'+C[s[1]][1]+'">'+esc(h.name)+'　等級 '+h.lv+badge(s[1],s[0])+'</div>'+(r?'<div class="note" style="padding:8px">'+esc(r.q.name)+'｜歸來 '+hm(r.end)+'</div>':'<div class="note" style="padding:8px">點一下查看素質與裝備</div>')+'</article>'}).join('');
+ else body='<table class="t"><thead><tr><th scope="col" style="width:30%">英雄</th><th scope="col" style="width:16%">等級</th><th scope="col" style="width:22%">狀態</th><th scope="col" style="width:32%">經驗</th></tr></thead><tbody>'+
+  hs.map(h=>{const s=ST[h.status];return '<tr class="click" data-act="hero" data-id="'+h.id+'">'+keyCell(s[1],esc(h.name))+td(s[1],h.lv+(h.sp?'（點數 '+h.sp+'）':''))+td(s[1],s[0])+td(s[1],fmt(h.exp)+' / '+fmt(needExp(h.lv)))+'</tr>'}).join('')+'</tbody></table>';
+ return '<section class="card" style="flex:1 1 330px"><div class="hd"><h2>團隊</h2><span class="sub">英雄 '+G.heroes.length+'</span><div class="autosw">自動派遣<button class="sw'+(G.auto.dispatch?' on':'')+'" data-act="auto" aria-pressed="'+G.auto.dispatch+'" aria-label="自動派遣"><span></span></button></div></div>'+chipsHtml()+body+'</section>'}
+function outRows(){const t=now();return G.runs.slice().sort((a,b)=>a.end-b.end).map(r=>{const h=heroById(r.hero);if(!h)return null;const st=r.resolved?(r.died?'dead':'done'):'out';return {h:h,r:r,st:st,left:r.resolved?'已歸來':dur((r.end-t)/1000)}}).filter(Boolean)}
+function outCard(){const rs=outRows();let body;
+ if(!rs.length)body='<div class="empty">目前沒有英雄出征</div>';
+ else if(isPhone())body=rs.map(x=>{const s=ST[x.st];return '<article class="qc" style="background:'+C[s[1]][0]+'"><div class="qh" style="background:'+C[s[1]][1]+'">'+esc(x.h.name)+'　'+esc(x.r.q.name)+badge(s[1],s[0])+'</div><div class="cells">'+cell('出發',hm(x.r.start))+cell('歸來',hm(x.r.end))+cell('剩餘',x.left)+cell('死亡機率',pct(x.r.dc))+'</div></article>'}).join('');
+ else body='<table class="t"><thead><tr><th scope="col" style="width:15%">英雄</th><th scope="col" style="width:25%">任務</th><th scope="col" style="width:12%">出發</th><th scope="col" style="width:12%">歸來</th><th scope="col" style="width:14%">剩餘</th><th scope="col" style="width:10%">死亡</th><th scope="col" style="width:12%">狀態</th></tr></thead><tbody>'+
+  rs.map(x=>{const s=ST[x.st];return '<tr class="click" data-act="hero" data-id="'+x.h.id+'">'+keyCell(s[1],esc(x.h.name))+td(s[1],esc(x.r.q.name))+td(s[1],hm(x.r.start))+td(s[1],hm(x.r.end))+td(s[1],x.left)+td(s[1],pct(x.r.dc))+td(s[1],s[0])+'</tr>'}).join('')+'</tbody></table>';
+ return '<section class="card" style="flex:1.2 1 420px"><div class="hd"><h2>出征中</h2><span class="sub">依歸來時間排序</span></div>'+body+'</section>'}
+function cell(l,v){return '<div class="cell"><span>'+l+'</span>'+v+'</div>'}
+function questCard(){const qs=G.quests.slice().sort((a,b)=>a.lv-b.lv||a.dur-b.dur);let body;
+ if(!qs.length)body='<div class="empty">等待新任務出現</div>';
+ else if(isPhone())body=qs.map(q=>{const d=DG[q.cat];return '<article class="qc" style="background:'+C[d[1]][0]+'"><div class="qh" style="background:'+C[d[1]][1]+'">'+esc(q.name)+badge(d[1],'危險 '+d[0])+'</div><div class="cells">'+cell('等級',q.lv)+cell('時間',dur(q.dur))+cell('經驗',fmt(q.exp))+cell('金幣',fmt(q.gold))+'</div><div class="qf"><button class="btn" data-act="go" data-id="'+q.id+'">派遣</button></div></article>'}).join('');
+ else body='<table class="t"><thead><tr><th scope="col" style="width:26%">任務</th><th scope="col" style="width:9%">等級</th><th scope="col" style="width:13%">時間</th><th scope="col" style="width:11%">危險度</th><th scope="col" style="width:13%">經驗</th><th scope="col" style="width:13%">金幣</th><th scope="col" style="width:15%">派遣</th></tr></thead><tbody>'+
+  qs.map(q=>{const d=DG[q.cat];return '<tr>'+keyCell(d[1],esc(q.name))+td(d[1],q.lv)+td(d[1],dur(q.dur))+td(d[1],d[0])+td(d[1],fmt(q.exp))+td(d[1],fmt(q.gold))+td(d[1],'<button class="btn" data-act="go" data-id="'+q.id+'">派遣</button>')+'</tr>'}).join('')+'</tbody></table>';
+ return '<section class="card" style="flex:1.4 1 470px"><div class="hd"><h2>任務板</h2><span class="sub">任務 '+G.quests.length+'</span></div>'+body+'</section>'}
+function itemTable(list,withBuy){
+ if(isPhone())return list.map(it=>{const k=SK[mainStat(it)][1];return '<article class="qc" style="background:'+C[k][0]+'"><div class="qh" style="background:'+C[k][1]+'">'+esc(it.name)+badge(k,'等級 '+it.lv)+'</div><div class="qf" style="padding-top:10px">'+fxHtml(it)+(withBuy?'<button class="btn" data-act="buy" data-id="'+it.id+'"'+(G.gold<it.cost?' disabled':'')+'>購買（'+fmt(it.cost)+' 金）</button>':'')+'</div></article>'}).join('');
+ return '<table class="t"><thead><tr><th scope="col" style="width:24%">物品</th><th scope="col" style="width:10%">等級</th><th scope="col" style="width:'+(withBuy?'36':'66')+'%">效果</th>'+(withBuy?'<th scope="col" style="width:14%">價格</th><th scope="col" style="width:16%">購買</th>':'')+'</tr></thead><tbody>'+
+  list.map(it=>{const k=SK[mainStat(it)][1];return '<tr>'+keyCell(k,esc(it.name))+td(k,it.lv)+td(k,fxHtml(it))+(withBuy?td(k,fmt(it.cost))+td(k,'<button class="btn" data-act="buy" data-id="'+it.id+'"'+(G.gold<it.cost?' disabled':'')+'>購買</button>'):'')+'</tr>'}).join('')+'</tbody></table>'}
+function marketPage(){const mc=moreCost();
+ return '<section class="card" style="flex:1 1 520px"><div class="hd"><h2>市集</h2><span class="sub">物品 '+G.market.length+'</span></div>'+(G.market.length?itemTable(G.market,true):'<div class="empty">等待新物品上架</div>')+
+ '<div style="display:flex;justify-content:flex-end"><button class="btn line" data-act="moreitem"'+(G.gold<mc?' disabled':'')+'>更多物品（'+fmt(mc)+' 金）</button></div></section>'+
+ '<section class="card" style="flex:1 1 420px"><div class="hd"><h2>倉庫</h2><span class="sub">未裝備 '+G.store.length+'</span></div>'+(G.store.length?itemTable(G.store,false):'<div class="empty">倉庫是空的，在市集買的物品會放在這裡</div>')+'<div class="sub" style="white-space:normal">到團隊點英雄，就能把倉庫的物品裝上去</div></section>'}
+function moreCost(){return Math.round(50*Math.pow(2,Math.max(1,avgLv())))}
+function render(){const d=new Date();document.getElementById('clock').textContent=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+ document.getElementById('gold').textContent='金幣 '+fmt(G.gold);
+ document.querySelectorAll('nav.top .tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-id')===page));
+ const html=page==='market'?marketPage():teamCard()+outCard()+questCard();
+ const app=document.getElementById('app');if(app._h!==html){app.innerHTML=html;app._h=html}}
+/* ---------- 英雄視窗 ---------- */
+let openHero=null;
+const GEAR=()=>document.querySelector('.setbtn svg').outerHTML;
+function modal(title,body){const mm=document.getElementById('modal');mm._h='';mm.innerHTML='<div class="modalbg" data-act="close"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="mh"><h2>'+title+'</h2><button class="x" data-act="close" aria-label="關閉">✕</button></div><div class="mb">'+body+'</div></div></div>'}
+function renderHero(){const h=heroById(openHero);if(!h){openHero=null;document.getElementById('modal').innerHTML='';return}
+ const s=ST[h.status];const need=needExp(h.lv);const p=Math.min(100,Math.round(h.exp/need*100));const r=runOf(h);
+ let b='<div class="hd">'+badge(s[1],s[0])+(r?'<span class="sub">'+esc(r.q.name)+'｜歸來 '+hm(r.end)+'</span>':'')+'</div>';
+ b+='<div style="display:flex;align-items:center;gap:10px;white-space:nowrap">等級 '+h.lv+'<div class="bar"><div style="width:'+p+'%"></div></div>經驗 '+fmt(h.exp)+' / '+fmt(need)+'</div>';
+ b+='<div>技能點 '+h.sp+'</div><div class="g2">'+KEYS.map(k=>{const c=SK[k][1],m=itemMul(h,k);return '<div class="stat" style="background:'+C[c][0]+'"><span class="nm" style="background:'+C[c][1]+'">'+SK[k][0]+'</span><span class="v">'+fmt(eff(h,k))+'<small>本身 '+fmt(h.sk[k])+(m>1?'　裝備 '+fmtX(m):'')+'</small><small>加點後 '+fmt(GROW[k](h.sk[k])*m)+'</small></span><button class="btn" style="padding:4px 12px;min-height:36px" data-act="sp" data-k="'+k+'" aria-label="'+SK[k][0]+'加一點"'+(h.sp>0&&h.status!=='dead'?'':' disabled')+'>＋</button></div>'}).join('')+'</div>';
+ b+='<div>裝備 '+h.items.length+' / 2</div><div class="g2">'+[0,1].map(i=>{const it=h.items[i];
+  if(it){const c=SK[mainStat(it)][1];return '<div class="slot" style="background:'+C[c][0]+'"><span>'+esc(it.name)+'　等級 '+it.lv+'</span>'+fxHtml(it)+'<button class="btn line" data-act="unequip" data-id="'+it.id+'">卸下放回倉庫</button></div>'}
+  if(h.status==='dead')return '<div class="slot" style="background:'+C.k[2]+'">空格</div>';
+  return '<div class="slot" style="background:'+C.k[2]+';border:2px dashed '+C.k[3]+'"><span>空格</span>'+(G.store.length?'<div class="pickl">'+G.store.map(x=>'<div class="pick">'+esc(x.name)+'　等級 '+x.lv+fxHtml(x)+'<button class="btn" data-act="equip" data-id="'+x.id+'">裝備</button></div>').join('')+'</div>':'<span class="sub" style="white-space:normal">倉庫沒有物品，到市集購買</span>')+'</div>'}).join('')+'</div>';
+ if(h.status==='dead')b+='<div style="display:flex;justify-content:flex-end"><button class="btn line" data-act="bury">安葬（裝備放回倉庫）</button></div>';
+ const m=document.getElementById('modal');const sc=m.querySelector('.modal')?m.querySelector('.modal').scrollTop:0;
+ const html='<div class="modalbg" data-act="close"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(h.name)+'"><div class="mh"><h2>'+esc(h.name)+'</h2><button class="x" data-act="close" aria-label="關閉">✕</button></div><div class="mb">'+b+'</div></div></div>';
+ if(m._h!==html){m.innerHTML=html;m._h=html;const mm=m.querySelector('.modal');if(mm)mm.scrollTop=sc}}
+/* ---------- 動作 ---------- */
+function closeModal(){openHero=null;const m=document.getElementById('modal');m.innerHTML='';m._h=''}
+function act(a,id,el){let h;
+ if(a==='page'){page=id}
  else if(a==='filter'){filter=id}
- else if(a==='tab'){tab=id}
- else if(a==='auto'){G.auto[id]=!G.auto[id]}
- else if(a==='go'){var q=G.quests.filter(function(x){return x.id===id})[0];if(!q)return;h=heroById(sel);if(!h||h.status!=='idle')h=G.heroes.filter(function(x){return x.status==='idle'})[0];
-  if(!h){toast('沒有空閒的英雄');return}dispatch(h,q);toast(h.name+' 出發：'+q.name)}
- else if(a==='claim'){h=heroById(id);if(h){var r=claim(h);if(r)toast('領回 '+r.gold+' 金幣、'+r.exp+' 經驗')}}
- else if(a==='bury'){G.heroes=G.heroes.filter(function(x){return x.id!==id});G.runs=G.runs.filter(function(x){return x.hero!==id});toast('已安葬')}
- else if(a==='sp'){h=heroById(id);if(h&&h.sp>0){h.sp--;h.st[el.getAttribute('data-k')]++}}
- else if(a==='buy'){var it=G.items.filter(function(x){return x.id===id})[0];h=heroById(sel);if(!it)return;
-  if(!h||h.status==='dead'){toast('請先選一位英雄');return}if(h.items.length>=2){toast(h.name+' 的物品欄已滿');return}if(G.gold<it.price){toast('金幣不夠');return}
-  G.gold-=it.price;h.items.push(it);G.items=G.items.filter(function(x){return x.id!==id});toast(h.name+' 裝備了 '+it.name)}
- else if(a==='heroslot'){var hc=heroSlotCost();if(G.gold>=hc){G.gold-=hc;G.heroLimit++}}
- else if(a==='questslot'){var qc=questSlotCost();if(G.gold>=qc){G.gold-=qc;G.questLimit++}}
- else if(a==='moreitem'){var mc=moreItemCost();if(G.items.length>=G.itemLimit){toast('市集已滿');return}if(G.gold>=mc){G.gold-=mc;G.items.push(newItem())}}
+ else if(a==='auto'){G.auto.dispatch=!G.auto.dispatch}
+ else if(a==='hero'){openHero=id;renderHero();return}
+ else if(a==='go'){const q=G.quests.find(x=>x.id===id);if(!q)return;const idle=G.heroes.filter(x=>x.status==='idle');if(!idle.length){toast('沒有空閒的英雄');return}
+  idle.sort((x,y)=>death(x,q)-death(y,q));h=idle[0];dispatch(h,q);toast(h.name+' 出發：'+q.name)}
+ else if(a==='sp'){h=heroById(openHero);if(h&&h.sp>0&&h.status!=='dead'){const k=el.getAttribute('data-k');h.sp--;h.sk[k]=GROW[k](h.sk[k])}renderHero()}
+ else if(a==='equip'){h=heroById(openHero);const it=G.store.find(x=>x.id===id);if(h&&it&&h.items.length<2&&h.status!=='dead'){h.items.push(it);G.store=G.store.filter(x=>x.id!==id);toast(h.name+' 裝備了 '+it.name)}renderHero()}
+ else if(a==='unequip'){h=heroById(openHero);if(h){const it=h.items.find(x=>x.id===id);if(it){h.items=h.items.filter(x=>x.id!==id);G.store.push(it)}}renderHero()}
+ else if(a==='bury'){h=heroById(openHero);if(h){G.store.push(...h.items);G.heroes=G.heroes.filter(x=>x.id!==h.id);G.runs=G.runs.filter(x=>x.hero!==h.id);closeModal();toast('已安葬')}}
+ else if(a==='buy'){const it=G.market.find(x=>x.id===id);if(!it)return;if(G.gold<it.cost){toast('金幣不夠');return}G.gold-=it.cost;G.market=G.market.filter(x=>x.id!==id);G.store.push(it);toast(it.name+' 已放進倉庫')}
+ else if(a==='moreitem'){const mc=moreCost();if(G.gold>=mc){G.gold-=mc;G.market.push(newItem())}}
  else if(a==='settings'){openSettings();return}
- else if(a==='close'){document.getElementById('modal').innerHTML='';return}
+ else if(a==='close'){closeModal();return}
  else if(a==='save'){saveGame();return}
  else if(a==='load'){document.getElementById('loadfile').click();return}
  else if(a==='reset'){openConfirm();return}
- else if(a==='resetok'){fresh();filter='all';tab='quest';document.getElementById('modal').innerHTML='';toast('遊戲已重製');}
+ else if(a==='resetok'){fresh();filter='all';page='main';closeModal();toast('遊戲已重製')}
  render()}
-document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act');
- if(a==='sel'&&e.target.closest('button'))return;if(a==='close'&&el.classList.contains('modalbg')&&e.target!==el)return;e.stopPropagation();act(a,el.getAttribute('data-id'),el)});
-var GEAR=document.querySelector('.setbtn svg').outerHTML;
-function modal(title,body){document.getElementById('modal').innerHTML='<div class="modalbg" data-act="close"><div class="modal" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="mh"><h2>'+GEAR+title+'</h2><button class="x" data-act="close" aria-label="關閉">✕</button></div><div class="mb">'+body+'</div></div></div>'}
-function srow(l,d,b,a,k,t){return '<div class="srow" style="background:'+t+'"><span class="lab" style="background:'+k+'">'+l+'</span><span class="desc">'+d+'</span><button style="background:'+k+'" data-act="'+a+'">'+b+'</button></div>'}
-function openSettings(){modal('設置',srow('儲存進度','把目前的遊戲進度下載成存檔檔案','儲存','save','#1E7A45','#E3F6EA')+srow('讀取進度','選擇存檔檔案，載入後接著玩','讀取','load','#6A3FC0','#EFE7FB')+srow('重製遊戲','清除目前進度從頭開始，按下後會再確認一次','重製','reset','#C0392B','#FDE4DF'))}
-function openConfirm(){modal('重製遊戲','<p style="margin:0;font-size:16px;line-height:1.7;text-align:center">確定要清除目前所有進度、從頭開始嗎？</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn soft" data-act="settings" style="min-height:44px">取消</button><button class="btn" data-act="resetok" style="min-height:44px;background:#C0392B;color:#FFFFFF">確定重製</button></div>')}
-function stamp(){var d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())}
-var dl=null;
-function saveGame(){var name='勇者派遣所_存檔_'+stamp()+'.json';var data=JSON.stringify({game:'勇者派遣所',state:G,sel:sel});
- if(dl){dl.save({filename:name,data:data}).then(function(){toast('已儲存進度')},function(){toast('沒有儲存')});return}
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast('已儲存進度')}
-function valid(s){return s&&typeof s==='object'&&Array.isArray(s.heroes)&&Array.isArray(s.quests)&&Array.isArray(s.items)&&Array.isArray(s.runs)&&typeof s.gold==='number'&&s.auto&&s.next}
-document.getElementById('loadfile').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var rd=new FileReader();
- rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||o.game!=='勇者派遣所'||!valid(o.state))throw 0;G=o.state;sel=o.sel||null;document.getElementById('modal').innerHTML='';toast('已讀取進度');render()}catch(err){toast('這個檔案不是勇者派遣所的存檔')}};rd.readAsText(f)});
-window.addEventListener('resize',function(){render()});
-if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){dl=d||null},function(){})}
-function start(d){if(d&&d.G&&valid(d.G)){G=d.G;sel=d.sel||null}else{fresh()}render();setInterval(tick,500);
- var hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(function(){return {G:G,sel:sel}})}
-var HOT=window.claude&&window.claude.hot;if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
-})();
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.getAttribute('data-act');
+ if(a==='close'&&el.classList.contains('modalbg')&&e.target!==el)return;act(a,el.getAttribute('data-id'),el)});
+function srow(l,d,b,a,c){return '<div class="srow" style="background:'+C[c][0]+'"><span class="lab" style="background:'+C[c][1]+'">'+l+'</span><span class="desc">'+d+'</span><button class="btn" style="min-height:44px;background:'+C[c][1]+';color:#fff" data-act="'+a+'">'+b+'</button></div>'}
+function openSettings(){openHero=null;modal(GEAR()+'設置',srow('儲存進度','把目前的遊戲進度下載成存檔檔案','儲存','save','g')+srow('讀取進度','選擇存檔檔案，載入後接著玩','讀取','load','p')+srow('重製遊戲','清除目前進度從頭開始，按下後會再確認一次','重製','reset','r'))}
+function openConfirm(){modal('重製遊戲','<p style="margin:0;font-size:16px;line-height:1.7;text-align:center">確定要清除目前所有進度、從頭開始嗎？</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn line" data-act="settings" style="min-height:44px">取消</button><button class="btn" data-act="resetok" style="min-height:44px;background:'+C.r[1]+';color:#fff">確定重製</button></div>')}
+function stamp(){const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())}
+function saveGame(){const name='勇者派遣所_存檔_'+stamp()+'.json';const data=JSON.stringify({game:'勇者派遣所',state:G});
+ if(dl){dl.save({filename:name,data:data}).then(()=>toast('已儲存進度'),()=>toast('沒有儲存'));return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('已儲存進度')}
+function valid(s){return s&&typeof s==='object'&&s.v===2&&Array.isArray(s.heroes)&&Array.isArray(s.quests)&&Array.isArray(s.market)&&Array.isArray(s.store)&&Array.isArray(s.runs)&&typeof s.gold==='number'&&s.auto&&s.next}
+document.getElementById('loadfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||o.game!=='勇者派遣所'||!valid(o.state))throw 0;G=o.state;closeModal();toast('已讀取進度');render()}catch(err){toast('這個檔案不是這一版勇者派遣所的存檔')}};rd.readAsText(f)});
+window.addEventListener('resize',()=>render());
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d||null},()=>{})}
+function start(d){if(d&&d.G&&valid(d.G)){G=d.G}else fresh();render();setInterval(tick,500);
+ const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({G:G}))}
+const HOT=window.claude&&window.claude.hot;if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
+}
 </script>
 </body>
 </html>
