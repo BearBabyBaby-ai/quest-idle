@@ -167,7 +167,6 @@ function tick(){const t=now();
  if(G.auto.dispatch)G.heroes.forEach(h=>{if(h.status==='idle'){const q=autoPick(h);if(q)dispatch(h,q)}});
  G.quests=G.quests.filter(q=>q.exp_at>t);
  if(t>=G.next.quest){if(G.quests.length<G.questLimit)G.quests.push(newQuest());const idle=G.heroes.filter(h=>h.status==='idle').length;G.next.quest=t+(idle>G.quests.length&&G.quests.length<G.questLimit?rnd(2000,4000):rnd(8000,16000))}
- if(t>=G.next.hero){G.heroes.push(newHero());toast('新英雄加入團隊');G.next.hero=t+rnd(90000,180000)}
  if(t>=G.next.item){if(G.market.length<4)G.market.push(newItem());G.next.item=t+rnd(35000,50000)}
  render();if(openHero)renderHero()}
 /* ---------- 畫面 ---------- */
@@ -186,7 +185,8 @@ function teamCard(){const hs=shown();let body;
  else if(isPhone())body=hs.map(h=>{const s=ST[h.status],r=runOf(h);return '<article class="qc click" data-act="hero" data-id="'+h.id+'" style="background:'+C[s[1]][0]+';cursor:pointer"><div class="qh" style="background:'+C[s[1]][1]+'">'+esc(h.name)+'　等級 '+h.lv+badge(s[1],s[0])+'</div>'+(r?'<div class="note" style="padding:8px">'+esc(r.q.name)+'｜歸來 '+hm(r.end)+'</div>':'<div class="note" style="padding:8px">點一下查看素質與裝備</div>')+'</article>'}).join('');
  else body='<table class="t"><thead><tr><th scope="col" style="width:30%">英雄</th><th scope="col" style="width:16%">等級</th><th scope="col" style="width:22%">狀態</th><th scope="col" style="width:32%">經驗</th></tr></thead><tbody>'+
   hs.map(h=>{const s=ST[h.status];return '<tr class="click" data-act="hero" data-id="'+h.id+'">'+keyCell(s[1],esc(h.name))+td(s[1],h.lv+(h.sp?'（點數 '+h.sp+'）':''))+td(s[1],s[0])+td(s[1],fmt(h.exp)+' / '+fmt(needExp(h.lv)))+'</tr>'}).join('')+'</tbody></table>';
- return '<section class="card" style="flex:1 1 330px"><div class="hd"><h2>團隊</h2><span class="sub">英雄 '+G.heroes.length+'</span><div class="autosw">自動派遣<button class="sw'+(G.auto.dispatch?' on':'')+'" data-act="auto" aria-pressed="'+G.auto.dispatch+'" aria-label="自動派遣"><span></span></button></div></div>'+chipsHtml()+body+'</section>'}
+ return '<section class="card" style="flex:1 1 330px"><div class="hd"><h2>團隊</h2><span class="sub">英雄 '+G.heroes.length+'</span><div class="autosw">自動派遣<button class="sw'+(G.auto.dispatch?' on':'')+'" data-act="auto" aria-pressed="'+G.auto.dispatch+'" aria-label="自動派遣"><span></span></button></div></div>'+chipsHtml()+body+'<div style="display:flex;justify-content:flex-end"><button class="btn line" data-act="recruit"'+(G.gold<recruitCost()?' disabled':'')+'>招募英雄（'+fmt(recruitCost())+' 金）</button></div></section>'}
+function recruitCost(){return Math.round(50*Math.pow(1.8,Math.max(0,alive().length-1)))}
 function outRows(){const t=now();return G.runs.slice().sort((a,b)=>a.end-b.end).map(r=>{const h=heroById(r.hero);if(!h)return null;const st=r.resolved?(r.died?'dead':'done'):'out';return {h:h,r:r,st:st,left:r.resolved?'已歸來':dur((r.end-t)/1000)}}).filter(Boolean)}
 function outCard(){const rs=outRows();let body;
  if(!rs.length)body='<div class="empty">目前沒有英雄出征</div>';
@@ -212,7 +212,7 @@ function marketPage(){const mc=moreCost();
  '<section class="card" style="flex:1 1 420px"><div class="hd"><h2>倉庫</h2><span class="sub">未裝備 '+G.store.length+'</span></div>'+(G.store.length?itemTable(G.store,false):'<div class="empty">倉庫是空的，在市集買的物品會放在這裡</div>')+'<div class="sub" style="white-space:normal">到團隊點英雄，就能把倉庫的物品裝上去</div></section>'}
 function moreCost(){return Math.round(50*Math.pow(2,Math.max(1,avgLv())))}
 function render(){const d=new Date();document.getElementById('clock').textContent=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
- document.getElementById('gold').textContent='金幣 '+fmt(G.gold);
+ document.getElementById('gold').textContent='金幣 '+(G.gold<1e4?Math.floor(G.gold).toLocaleString('en-US'):fmt(G.gold));
  document.querySelectorAll('nav.top .tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-id')===page));
  const html=page==='market'?marketPage():teamCard()+outCard()+questCard();
  const app=document.getElementById('app');if(app._h!==html){app.innerHTML=html;app._h=html}}
@@ -247,6 +247,7 @@ function act(a,id,el){let h;
  else if(a==='unequip'){h=heroById(openHero);if(h){const it=h.items.find(x=>x.id===id);if(it){h.items=h.items.filter(x=>x.id!==id);G.store.push(it)}}renderHero()}
  else if(a==='bury'){h=heroById(openHero);if(h){G.store.push(...h.items);G.heroes=G.heroes.filter(x=>x.id!==h.id);G.runs=G.runs.filter(x=>x.hero!==h.id);closeModal();toast('已安葬')}}
  else if(a==='buy'){const it=G.market.find(x=>x.id===id);if(!it)return;if(G.gold<it.cost){toast('金幣不夠');return}G.gold-=it.cost;G.market=G.market.filter(x=>x.id!==id);G.store.push(it);toast(it.name+' 已放進倉庫')}
+ else if(a==='recruit'){const c=recruitCost();if(G.gold>=c){G.gold-=c;const nh=newHero();G.heroes.push(nh);toast(nh.name+' 加入團隊')}else{toast('金幣不夠');return}}
  else if(a==='questslot'){const c=slotCost();if(G.gold>=c){G.gold-=c;G.questLimit++;toast('任務位增加到 '+G.questLimit)}else{toast('金幣不夠');return}}
  else if(a==='moreitem'){const mc=moreCost();if(G.gold>=mc){G.gold-=mc;G.market.push(newItem())}}
  else if(a==='settings'){openSettings();return}
